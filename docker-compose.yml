@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  warehouse-db:
+    image: postgres:15
+    container_name: warehouse-db
+    environment:
+      POSTGRES_USER: hackerearth
+      POSTGRES_PASSWORD: devops123
+      POSTGRES_DB: warehouse
+    ports:
+      - "5432:5432"
+    volumes:
+      - warehouse-data:/var/lib/postgresql/data
+
+  warehouse-app:
+    build: .
+    container_name: warehouse-app
+    depends_on:
+      - warehouse-db
+    ports:
+      - "6500:6500"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://warehouse-db:5432/warehouse
+      SPRING_DATASOURCE_USERNAME: hackerearth
+      SPRING_DATASOURCE_PASSWORD: devops123
+
+volumes:
+  warehouse-data:
